@@ -1,0 +1,13 @@
+{
+  "name": "closed-loop-development",
+  "private": true,
+  "type": "module",
+  "description": "A development loop whose promises are checked data: stage ledger, journey table, guards. Extracted from a project where it runs.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test scripts/guards/*.test.mjs tools/*.test.mjs",
+    "guards": "node tools/extract.mjs --check && node scripts/guards/stage-ledger.mjs && node scripts/guards/journeys.mjs",
+    "extract": "node tools/extract.mjs",
+    "drift": "node tools/extract.mjs --drift"
+  }
+}

@@ -1,17 +1,145 @@
 {
   "schema": 1,
-  "about": "每个从源项目抽取的文件记在这里：来源文件、抽取时源仓库的提交、抽取时改了什么。written-here 的文件是在这里写的，没有来源文件。",
-  "source": { "repository": "btnalit/NextTime-AI", "branch": "main" },
+  "about": "每个文件从哪来。extracted 的由 tools/extract.mjs 照 extract.json 从源项目抽取并写这条记录（来源文件、源仓库的提交、来源 blob、改写了几处、写出内容的哈希），不在这里手改。written-here 的是在这里写的，没有来源文件。pending 是还没抽的。",
+  "source": {
+    "repository": "btnalit/NextTime-AI",
+    "branch": "main"
+  },
   "files": [
-    { "path": "README.md", "origin": "written-here" },
-    { "path": "docs/model.md", "origin": "written-here", "basedOn": ["docs/runbooks/dev-loop.md", "docs/retrospective-2026-12-23-dev-loop.md"] },
-    { "path": "docs/adopt.md", "origin": "written-here" }
+    {
+      "path": "README.md",
+      "origin": "written-here"
+    },
+    {
+      "path": "docs/model.md",
+      "origin": "written-here",
+      "basedOn": [
+        "docs/runbooks/dev-loop.md",
+        "docs/retrospective-2026-12-23-dev-loop.md"
+      ]
+    },
+    {
+      "path": "docs/adopt.md",
+      "origin": "written-here"
+    },
+    {
+      "path": "tools/extract.mjs",
+      "origin": "written-here"
+    },
+    {
+      "path": "tools/extract.test.mjs",
+      "origin": "written-here"
+    },
+    {
+      "path": "scripts/guards/repo.mjs",
+      "origin": "written-here",
+      "basedOn": [
+        "scripts/guards/loop-ledger.mjs"
+      ]
+    },
+    {
+      "path": "docs/state/stage.json",
+      "origin": "written-here",
+      "basedOn": [
+        "docs/state/stage.json"
+      ]
+    },
+    {
+      "path": "docs/state/journeys.json",
+      "origin": "written-here",
+      "basedOn": [
+        "docs/state/journeys.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "origin": "written-here"
+    },
+    {
+      "path": ".github/workflows/source-drift.yml",
+      "origin": "written-here"
+    },
+    {
+      "path": "package.json",
+      "origin": "written-here"
+    },
+    {
+      "path": "extract.json",
+      "origin": "written-here"
+    },
+    {
+      "path": "scripts/guards/stage-ledger.mjs",
+      "origin": "extracted",
+      "from": "scripts/guards/stage-ledger.mjs",
+      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
+      "sourceBlob": "3c02092affb3f24ff1a21f9ed7e038a9ee6f7933",
+      "rewrites": 1,
+      "sha256": "412e2e0d694959da5850825c85587dc1318785871ba323662daa22323b0d3a7f"
+    },
+    {
+      "path": "scripts/guards/stage-ledger.test.mjs",
+      "origin": "extracted",
+      "from": "scripts/guards/stage-ledger.test.mjs",
+      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
+      "sourceBlob": "c3331ffe6fd432abce1f1906af6fa87096de61c3",
+      "rewrites": 2,
+      "sha256": "6adf86a99e437245bf5bbd60faeb0f80e5eb815b8ce558755608530f457eadab"
+    },
+    {
+      "path": "scripts/guards/journeys.mjs",
+      "origin": "extracted",
+      "from": "scripts/guards/journeys.mjs",
+      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
+      "sourceBlob": "028756fe21ee5e33126e9a20bbfea2690c4f608b",
+      "rewrites": 1,
+      "sha256": "46427326355749360cbf4ce5ef0b68f1da950423a8b196c1ec5577ee94c4f985"
+    },
+    {
+      "path": "scripts/guards/journeys.test.mjs",
+      "origin": "extracted",
+      "from": "scripts/guards/journeys.test.mjs",
+      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
+      "sourceBlob": "dae1f088793a26daa7badddc1a72075adf101db6",
+      "rewrites": 0,
+      "sha256": "0f3264633159acf1fd335dc3680493a82830a96048675a6a71dca4e7127c4e2d"
+    }
   ],
   "pending": [
-    { "what": "阶段账本的格式、守卫与测试", "source": ["docs/state/stage.json", "scripts/guards/stage-ledger.mjs", "scripts/guards/stage-ledger.test.mjs"], "waitsFor": "源项目里的改动合入 main" },
-    { "what": "旅程表的格式、守卫与测试", "source": ["docs/state/journeys.json", "scripts/guards/journeys.mjs", "scripts/guards/journeys.test.mjs"], "waitsFor": "源项目里的改动合入 main" },
-    { "what": "评审路由、合并门、认领", "source": ["scripts/review-route.mjs", "scripts/pr-gate.mjs", "scripts/claims.mjs", "docs/state/review-map.json"], "waitsFor": "源项目里的改动合入 main；去掉项目专有的发版检查" },
-    { "what": "巡检的通用部分：阶段与旅程的检查、连续天数、沉寂的 PR", "source": ["scripts/loop-health.mjs"], "waitsFor": "源项目里的改动合入 main；与项目专有的检查分开" },
-    { "what": "PR 模板、手册骨架", "source": [".github/PULL_REQUEST_TEMPLATE.md", "docs/runbooks/dev-loop.md"], "waitsFor": "同上" }
+    {
+      "what": "认领",
+      "source": [
+        "scripts/claims.mjs",
+        "scripts/claims.test.mjs"
+      ],
+      "task": "kit-claims",
+      "waitsFor": "源项目删掉按账户分车道的旧规则（loop-lanes），并修好分片 PR 认领整项被当成做完"
+    },
+    {
+      "what": "评审路由、合并门",
+      "source": [
+        "scripts/review-route.mjs",
+        "scripts/pr-gate.mjs",
+        "docs/state/review-map.json"
+      ],
+      "task": "kit-gate",
+      "waitsFor": "源项目的 loop-journeys-2、loop-remerge 合入；去掉项目专有的发版检查"
+    },
+    {
+      "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR",
+      "source": [
+        "scripts/loop-health.mjs"
+      ],
+      "task": "kit-patrol",
+      "waitsFor": "源项目的 loop-goals 合入；与项目专有的检查分开"
+    },
+    {
+      "what": "PR 模板、手册骨架",
+      "source": [
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "docs/runbooks/dev-loop.md"
+      ],
+      "task": "kit-templates",
+      "waitsFor": "源项目的 loop-lanes 合入后手册不再提旧规则"
+    }
   ]
 }

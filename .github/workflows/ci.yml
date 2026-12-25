@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Copies from the source project are not edited here, and every script says where it comes from.
+      - run: node tools/extract.mjs --check
+      # The repository's own ledgers, checked by the guards it ships. Against the base on a pull
+      # request: what the stage is measured by does not change without the ratchet-raise label.
+      - name: stage ledger
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          RAISE: ${{ contains(github.event.pull_request.labels.*.name, 'ratchet-raise') }}
+        run: |
+          if [ -n "$BASE" ]; then
+            if [ "$RAISE" = "true" ]; then node scripts/guards/stage-ledger.mjs --base "$BASE" --allow-raise
+            else node scripts/guards/stage-ledger.mjs --base "$BASE"; fi
+          else node scripts/guards/stage-ledger.mjs; fi
+      - run: node scripts/guards/journeys.mjs
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/guards/*.test.mjs tools/*.test.mjs

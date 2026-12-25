@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "about": "这个仓库自己的阶段账本：它答应了什么、还剩哪几批没抽。也是一份能过守卫的最小样例，新项目可以照着改。",
+  "stage": { "id": "extraction", "name": "抽取", "since": "2026-12-23", "source": "README.md" },
+  "exits": [
+    {
+      "id": "1",
+      "what": "源项目里拦住过真实漏项的规则都抽取到这里，带测试，来源可查",
+      "owner": "K",
+      "tasks": ["kit-claims", "kit-gate", "kit-patrol", "kit-templates"],
+      "verify": "PROVENANCE.json 的 pending 为空，node tools/extract.mjs --check 通过",
+      "state": "open"
+    },
+    {
+      "id": "2",
+      "what": "有第二个项目照 docs/adopt.md 用起来",
+      "owner": "维护者",
+      "manual": "维护者在一个新项目里照 docs/adopt.md 做一遍",
+      "verify": "新项目的守卫在它自己的 CI 里是绿的，并且拦住过一次真实的漏项",
+      "state": "open"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "provenance-pending",
+      "what": "PROVENANCE.json 里 pending 的各项：认领、评审路由与合并门、巡检、模板",
+      "source": "PROVENANCE.json",
+      "tasks": ["kit-claims", "kit-gate", "kit-patrol", "kit-templates"]
+    }
+  ],
+  "lanes": {
+    "K": {
+      "name": "抽取",
+      "queue": [
+        { "id": "kit-claims", "what": "认领（scripts/claims.mjs）与测试：等源项目删掉按账户分车道的旧规则" },
+        { "id": "kit-gate", "what": "评审路由与合并门（review-route、pr-gate、review-map 的样例）：去掉项目专有的发版检查", "needs": ["kit-claims"] },
+        { "id": "kit-patrol", "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR", "needs": ["kit-gate"] },
+        { "id": "kit-templates", "what": "PR 模板与手册骨架" },
+        { "id": "kit-drift-proof", "what": "每周漂移检查第一次真的报出源项目的改动，并照它重新抽取一次" }
+      ]
+    }
+  }
+}

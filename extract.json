@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "about": "从源项目抽取哪些文件、抽取时改哪几处。只由 tools/extract.mjs 读写；抽取出来的文件不在这里手改。",
+  "source": {
+    "repository": "btnalit/NextTime-AI",
+    "commit": "d933334f54c12b70fd890b67596960a1d4b9a174"
+  },
+  "files": [
+    {
+      "from": "scripts/guards/stage-ledger.mjs",
+      "to": "scripts/guards/stage-ledger.mjs",
+      "rewrites": [
+        {
+          "find": "import { git, isDay, readRepoFile } from './loop-ledger.mjs';",
+          "replace": "import { git, isDay, readRepoFile } from './repo.mjs';",
+          "why": "源项目里这几个通用函数和它自己的遗留表解析器放在同一个文件（loop-ledger.mjs），那个解析器不带过来；这里从 scripts/guards/repo.mjs 取。"
+        }
+      ]
+    },
+    {
+      "from": "scripts/guards/stage-ledger.test.mjs",
+      "to": "scripts/guards/stage-ledger.test.mjs",
+      "rewrites": [
+        {
+          "find": "import { itemId } from '../claims.mjs';\n",
+          "replace": "",
+          "why": "这一条核对的是和 scripts/claims.mjs 的写法一致；claims.mjs 在源项目里还带着按账户分车道的旧规则，等那条规则删掉后随下一批抽取，届时去掉这条改写。"
+        },
+        {
+          "find": "  // A legacy number or a C- request in the queue is written the way claims.mjs names it.\n  for (const id of ['遗留 530', '遗留 1', 'C-038']) assert.equal(itemId(id), id);\n",
+          "replace": "",
+          "why": "这一条核对的是和 scripts/claims.mjs 的写法一致；claims.mjs 在源项目里还带着按账户分车道的旧规则，等那条规则删掉后随下一批抽取，届时去掉这条改写。"
+        }
+      ]
+    },
+    {
+      "from": "scripts/guards/journeys.mjs",
+      "to": "scripts/guards/journeys.mjs",
+      "rewrites": [
+        {
+          "find": "import { REPO_ROOT, readRepoFile } from './loop-ledger.mjs';",
+          "replace": "import { REPO_ROOT, readRepoFile } from './repo.mjs';",
+          "why": "源项目里这几个通用函数和它自己的遗留表解析器放在同一个文件（loop-ledger.mjs），那个解析器不带过来；这里从 scripts/guards/repo.mjs 取。"
+        }
+      ]
+    },
+    {
+      "from": "scripts/guards/journeys.test.mjs",
+      "to": "scripts/guards/journeys.test.mjs"
+    }
+  ]
+}

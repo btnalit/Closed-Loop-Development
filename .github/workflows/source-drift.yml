@@ -1,0 +1,58 @@
+# Once a week: did the source project change a file this repository holds a copy of?
+# A drift opens one issue (or adds a comment to the open one); no drift closes it. The run itself
+# stays green either way: the issue is the signal, and it has an owner (whoever extracts next).
+name: source-drift
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: clone the source
+        run: |
+          repo=$(node -e "console.log(JSON.parse(require('fs').readFileSync('extract.json','utf8')).source.repository)")
+          git clone --quiet "https://github.com/${repo}.git" "$RUNNER_TEMP/source"
+      - name: compare
+        id: compare
+        run: |
+          set +e
+          node tools/extract.mjs --drift --source "$RUNNER_TEMP/source" > "$RUNNER_TEMP/drift.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/drift.txt"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.compare.outputs.code }}
+        run: |
+          title='The source project moved: re-extract'
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ "$CODE" = "0" ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "No drift on $(date -u +%F)."; fi
+            exit 0
+          fi
+          {
+            echo "Weekly check of $(date -u +%F):"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/drift.txt"
+            echo '```'
+            echo
+            echo 'Re-run `node tools/extract.mjs --source <checkout of the source>`, fix the rewrites that no longer match in `extract.json`, run `npm test` and `npm run guards`, and push.'
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$number" ]; then gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/body.md"; fi
+          # exit 2 and above is the tool failing, not drift: that is a red run.
+          if [ "$CODE" != "1" ]; then exit 1; fi
