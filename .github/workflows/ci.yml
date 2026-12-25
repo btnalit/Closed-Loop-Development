@@ -31,7 +31,14 @@ jobs:
             if [ "$RAISE" = "true" ]; then node scripts/guards/stage-ledger.mjs --base "$BASE" --allow-raise
             else node scripts/guards/stage-ledger.mjs --base "$BASE"; fi
           else node scripts/guards/stage-ledger.mjs; fi
-      - run: node scripts/guards/journeys.mjs
+      - name: journey table
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then node scripts/guards/journeys.mjs --base "$BASE"
+          else node scripts/guards/journeys.mjs; fi
+      # The review map parses, names its seats, and every path pattern still matches a file.
+      - run: node scripts/review-route.mjs --check
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -40,4 +47,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/guards/*.test.mjs tools/*.test.mjs
+      - run: node --test scripts/*.test.mjs scripts/guards/*.test.mjs tools/*.test.mjs

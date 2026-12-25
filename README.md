@@ -24,15 +24,18 @@ agent 写得很快，所以流程失败的方式不是做错，而是漏掉：�
 | 接入指南 `docs/adopt.md` | 有。**没有在第二个项目上走过一遍** |
 | 阶段账本与守卫 `scripts/guards/stage-ledger.mjs` | 有，带测试。从源项目抽取，在那里拦住过真实的漏项 |
 | 旅程表与守卫 `scripts/guards/journeys.mjs` | 有，带测试。从源项目抽取，在那里拦住过真实的漏项 |
-| 抽取工具 `tools/extract.mjs`、每周漂移检查 | 有，带测试。**漂移检查还没有真的报过一次** |
-| 认领、评审路由、合并门、巡检的通用部分 | 待抽取：源项目这几天还在改这几个文件，等它们合入 |
+| 认领 `scripts/claims.mjs` | 有，带测试。从源项目抽取 |
+| 评审路由 `scripts/review-route.mjs` 与 `docs/state/review-map.json` 的样例 | 有，带测试。从源项目抽取 |
+| 抽取工具 `tools/extract.mjs`、每周漂移检查 | 有，带测试。2026-12-25 第一次照漂移报告重新抽取，报告里有一处改写对不上，照它改了清单 |
+| 合并门、席位裁定进 CI | 待抽取：门里还带着源项目专有的发版检查，要先分开 |
+| 巡检的通用部分、三个目标数 | 待抽取：同上，和主机、遗留表的检查混在一个文件里 |
 | PR 模板、手册骨架、会话约束片段 | 待抽取 |
 
-这个仓库用它自己带的守卫管自己：[`docs/state/stage.json`](docs/state/stage.json) 是它的阶段账本（还剩哪几批没抽），[`docs/state/journeys.json`](docs/state/journeys.json) 是它的旅程表。两份也是能过守卫的最小样例。
+这个仓库用它自己带的守卫管自己：[`docs/state/stage.json`](docs/state/stage.json) 是它的阶段账本（还剩哪几批没抽），[`docs/state/journeys.json`](docs/state/journeys.json) 是它的旅程表，[`docs/state/review-map.json`](docs/state/review-map.json) 是它的评审路由。三份也是能过守卫的最小样例。
 
 ```
 npm test          # 守卫和抽取工具的测试，不装任何依赖
-npm run guards    # 抽取的副本没被手改、阶段账本、旅程表
+npm run guards    # 抽取的副本没被手改、阶段账本、旅程表、评审路由
 ```
 
 ## 来源与同步

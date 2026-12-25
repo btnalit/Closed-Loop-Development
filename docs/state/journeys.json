@@ -2,28 +2,122 @@
   "schema": 1,
   "about": "这个仓库自己的旅程表，也是一份能过守卫的最小样例。四层的名字沿用源项目：pr 是每个提交都跑的测试，staging 是部署后的自动场景，real 是真实外部依赖下的一轮，host 是人在真实环境里用。这个仓库没有部署，中间两层写不适用。",
   "mustPlace": [
-    { "dir": "scripts/guards", "suffix": ".test.mjs" },
-    { "dir": "tools", "suffix": ".test.mjs" }
+    {
+      "dir": "scripts",
+      "suffix": ".test.mjs"
+    },
+    {
+      "dir": "scripts/guards",
+      "suffix": ".test.mjs"
+    },
+    {
+      "dir": "tools",
+      "suffix": ".test.mjs"
+    }
   ],
   "journeys": [
     {
       "id": "adopt-ledgers",
       "name": "新仓库放进阶段账本和旅程表，守卫能跑、能拦",
       "layers": {
-        "pr": { "covered": [{ "file": "scripts/guards/stage-ledger.test.mjs" }, { "file": "scripts/guards/journeys.test.mjs" }, { "file": ".github/workflows/ci.yml", "has": "scripts/guards/journeys.mjs" }] },
-        "staging": { "na": "这个仓库没有部署" },
-        "real": { "na": "守卫不依赖外部服务" },
-        "host": { "gaps": [{ "what": "还没有第二个项目照 docs/adopt.md 用过", "accepted": "阶段出口 2，等维护者开第二个项目" }] }
+        "pr": {
+          "covered": [
+            {
+              "file": "scripts/guards/stage-ledger.test.mjs"
+            },
+            {
+              "file": "scripts/guards/journeys.test.mjs"
+            },
+            {
+              "file": ".github/workflows/ci.yml",
+              "has": "scripts/guards/journeys.mjs"
+            }
+          ]
+        },
+        "staging": {
+          "na": "这个仓库没有部署"
+        },
+        "real": {
+          "na": "守卫不依赖外部服务"
+        },
+        "host": {
+          "gaps": [
+            {
+              "what": "还没有第二个项目照 docs/adopt.md 用过",
+              "accepted": "阶段出口 2，等维护者开第二个项目"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "claim-and-route",
+      "name": "开工前查谁认领了、开 PR 后算出风险级和要找的席位",
+      "layers": {
+        "pr": {
+          "covered": [
+            {
+              "file": "scripts/claims.test.mjs"
+            },
+            {
+              "file": "scripts/review-route.test.mjs"
+            },
+            {
+              "file": ".github/workflows/ci.yml",
+              "has": "scripts/review-route.mjs --check"
+            }
+          ]
+        },
+        "staging": {
+          "na": "这个仓库没有部署"
+        },
+        "real": {
+          "gaps": [
+            {
+              "what": "认领读 GitHub 上开放 PR 的那一半，在这个仓库里只跑过没有 PR 的情形",
+              "accepted": "这个仓库直接推 main，没有 PR 可认领；在源项目里天天跑"
+            }
+          ]
+        },
+        "host": {
+          "gaps": [
+            {
+              "what": "还没有第二个项目照 docs/adopt.md 用过",
+              "accepted": "阶段出口 2，等维护者开第二个项目"
+            }
+          ]
+        }
       }
     },
     {
       "id": "one-way-sync",
       "name": "源项目改了这里知道，这里的副本只能通过抽取更新",
       "layers": {
-        "pr": { "covered": [{ "file": "tools/extract.test.mjs" }, { "file": ".github/workflows/ci.yml", "has": "tools/extract.mjs --check" }] },
-        "staging": { "na": "这个仓库没有部署" },
-        "real": { "covered": [{ "file": ".github/workflows/source-drift.yml", "has": "tools/extract.mjs --drift" }], "gaps": [{ "what": "每周漂移检查还没有真的报出过一次源项目的改动", "task": "kit-drift-proof" }] },
-        "host": { "na": "同步不经过人在环境里的操作" }
+        "pr": {
+          "covered": [
+            {
+              "file": "tools/extract.test.mjs"
+            },
+            {
+              "file": ".github/workflows/ci.yml",
+              "has": "tools/extract.mjs --check"
+            }
+          ]
+        },
+        "staging": {
+          "na": "这个仓库没有部署"
+        },
+        "real": {
+          "covered": [
+            {
+              "file": ".github/workflows/source-drift.yml",
+              "has": "tools/extract.mjs --drift"
+            }
+          ]
+        },
+        "host": {
+          "na": "同步不经过人在环境里的操作"
+        }
       }
     }
   ]

@@ -3,7 +3,8 @@
 // (this file's job does not).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BRIEF_LIMIT, exitChanges, isItemId, lintStage, needsCycle, queueItems } from './stage-ledger.mjs';
+import { itemId } from '../claims.mjs';
+import { BRIEF_LIMIT, exitChanges, isItemId, leftBriefs, lintStage, needsCycle, queueItems } from './stage-ledger.mjs';
 
 const STAGE = {
   schema: 1,
@@ -138,6 +139,9 @@ test('a handover page (`brief`) is a file of the repository that fits on a page'
   }
   // Without a checkout to look in only the form is held.
   assert.deepEqual(broken((s) => (s.lanes.B.queue[0].brief = 'docs/gone.md')), []);
+  // Merged: the page has nobody left to read it, whether the file is still there or not.
+  only(broken((s) => Object.assign(s.lanes.B.queue[0], { brief: 'docs/console/batch-8.md', mergedIn: 1943 })), /item "console-7a": is merged, so delete its handover page and drop "brief"/);
+  assert.deepEqual(broken((s) => (s.lanes.B.queue[0].mergedIn = 1943)), []);
 });
 
 test('the design an item names is a file of the repository, however long', () => {
@@ -169,6 +173,8 @@ test('isItemId: forms a claim can be recognised by; short tokens and other spell
   for (const id of ['A2', 'B1', 'E4', '530', '遗留530', '遗留 0530', '遗留 12345', 'legacy 530', 'C-38', 'c-038', 'rs3', 'RS', 'console', 'console 7a', '-7a', 'RS3 ', '', undefined, 3]) {
     assert.equal(isItemId(id), false, String(id));
   }
+  // A legacy number or a C- request in the queue is written the way claims.mjs names it.
+  for (const id of ['遗留 530', '遗留 1', 'C-038']) assert.equal(itemId(id), id);
 });
 
 test('queueItems: every lane\'s items in order, each with its lane; nothing from a file without lanes', () => {
@@ -177,6 +183,21 @@ test('queueItems: every lane\'s items in order, each with its lane; nothing from
     ['A:GO19-0', 'A:RS3', 'A:RS2', 'B:console-7a', 'B:C-038', 'T:遗留 530'],
   );
   for (const nothing of [undefined, null, {}, { lanes: [] }, { lanes: { A: {} } }]) assert.deepEqual(queueItems(nothing), []);
+});
+
+test('leftBriefs: a page whose item let go of it is deleted with the field', () => {
+  const PAGE = 'docs/briefs/console-7a.md';
+  const named = structuredClone(STAGE);
+  named.lanes.B.queue[0].brief = PAGE;
+  const left = (base, head, files) => leftBriefs(base, head, (rel) => (files.includes(rel) ? '' : undefined));
+  only(left(named, STAGE, [PAGE]), /^no item names docs\/briefs\/console-7a\.md any more, the handover page of "console-7a": delete the file$/);
+  assert.deepEqual(left(named, STAGE, []), []); // both gone
+  assert.deepEqual(left(named, named, [PAGE]), []);
+  const handed = structuredClone(STAGE);
+  handed.lanes.B.queue[1].brief = PAGE; // the next item goes on with it
+  assert.deepEqual(left(named, handed, [PAGE]), []);
+  // The author's pull request brings the page before the merge thread fills the field in.
+  assert.deepEqual(left(STAGE, STAGE, [PAGE]), []);
 });
 
 test('exitChanges: no exit is added, dropped or reworded, in what it is or how it is verified; a new stage is a change too', () => {

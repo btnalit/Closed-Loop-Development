@@ -34,7 +34,8 @@
       "path": "scripts/guards/repo.mjs",
       "origin": "written-here",
       "basedOn": [
-        "scripts/guards/loop-ledger.mjs"
+        "scripts/guards/loop-ledger.mjs",
+        "scripts/guards/staging-paths.mjs"
       ]
     },
     {
@@ -49,6 +50,13 @@
       "origin": "written-here",
       "basedOn": [
         "docs/state/journeys.json"
+      ]
+    },
+    {
+      "path": "docs/state/review-map.json",
+      "origin": "written-here",
+      "basedOn": [
+        "docs/state/review-map.json"
       ]
     },
     {
@@ -71,66 +79,94 @@
       "path": "scripts/guards/stage-ledger.mjs",
       "origin": "extracted",
       "from": "scripts/guards/stage-ledger.mjs",
-      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
-      "sourceBlob": "3c02092affb3f24ff1a21f9ed7e038a9ee6f7933",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "97ce212707e9ea8c60535d027d55ae0335c3e46e",
       "rewrites": 1,
-      "sha256": "412e2e0d694959da5850825c85587dc1318785871ba323662daa22323b0d3a7f"
+      "sha256": "a8d0eea030e71def5129d6f94477ba9d2ce2bf807057e0c8b1b65023086985bd"
     },
     {
       "path": "scripts/guards/stage-ledger.test.mjs",
       "origin": "extracted",
       "from": "scripts/guards/stage-ledger.test.mjs",
-      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
-      "sourceBlob": "c3331ffe6fd432abce1f1906af6fa87096de61c3",
-      "rewrites": 2,
-      "sha256": "6adf86a99e437245bf5bbd60faeb0f80e5eb815b8ce558755608530f457eadab"
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "515e7c05212bb0d68eafd7e3c8eae06defca4606",
+      "rewrites": 0,
+      "sha256": "16db0bc6f2dc4261d9178f75c353d5045fa6ceeb1d4796b8ac8e5bc3b16a9774"
     },
     {
       "path": "scripts/guards/journeys.mjs",
       "origin": "extracted",
       "from": "scripts/guards/journeys.mjs",
-      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
-      "sourceBlob": "028756fe21ee5e33126e9a20bbfea2690c4f608b",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "7dcc3b9e02d2b552acb511fd525ccaa4f8b64f72",
       "rewrites": 1,
-      "sha256": "46427326355749360cbf4ce5ef0b68f1da950423a8b196c1ec5577ee94c4f985"
+      "sha256": "a38131c2f7a7eaf2d673faf8eab6f5a415d30232d826b36db8684cc10ac6ff22"
     },
     {
       "path": "scripts/guards/journeys.test.mjs",
       "origin": "extracted",
       "from": "scripts/guards/journeys.test.mjs",
-      "sourceCommit": "d933334f54c12b70fd890b67596960a1d4b9a174",
-      "sourceBlob": "dae1f088793a26daa7badddc1a72075adf101db6",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "b27affd58432595dfdbb54ae2395fe6ebe6bc69d",
       "rewrites": 0,
-      "sha256": "0f3264633159acf1fd335dc3680493a82830a96048675a6a71dca4e7127c4e2d"
+      "sha256": "d4f4a5ab24fbcec721e4f5515a1f47afdee95d1086b08ffe5b94651b3c8a040e"
+    },
+    {
+      "path": "scripts/claims.mjs",
+      "origin": "extracted",
+      "from": "scripts/claims.mjs",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "da7aac20ec3cb089bf1b23511aed3234f409bfc5",
+      "rewrites": 0,
+      "sha256": "82dfa5c848faac5bec8b6ddef0129dec1a6935bc33d5c70610ba6bc91bec4357"
+    },
+    {
+      "path": "scripts/claims.test.mjs",
+      "origin": "extracted",
+      "from": "scripts/claims.test.mjs",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "39bfbf2a60b664336b780e944a979c556c3edef6",
+      "rewrites": 0,
+      "sha256": "ad381308295bda0c8eb2360e1da9c2df338d0f6c04f5d2f8b3465ce1b1cfd2f0"
+    },
+    {
+      "path": "scripts/review-route.mjs",
+      "origin": "extracted",
+      "from": "scripts/review-route.mjs",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "ec65d801aa879e3ea86eb6893d190aa63d5e4279",
+      "rewrites": 2,
+      "sha256": "c6493c0bf2ba012eca5f033699a7d1ffd59b18bef26422d0ed67a5a44a3fb435"
+    },
+    {
+      "path": "scripts/review-route.test.mjs",
+      "origin": "extracted",
+      "from": "scripts/review-route.test.mjs",
+      "sourceCommit": "16e452bb7ddccf4bf360d96a0e0dcc98d43b972f",
+      "sourceBlob": "21a925433d015eb12594189cbab265a95f370db4",
+      "rewrites": 0,
+      "sha256": "22d426a6390ff40b0ca2b9a0575ed952419a562baa5995e73e9067ad9d1002c1"
     }
   ],
   "pending": [
     {
-      "what": "认领",
+      "what": "合并门、裁定进 CI",
       "source": [
-        "scripts/claims.mjs",
-        "scripts/claims.test.mjs"
-      ],
-      "task": "kit-claims",
-      "waitsFor": "源项目删掉按账户分车道的旧规则（loop-lanes），并修好分片 PR 认领整项被当成做完"
-    },
-    {
-      "what": "评审路由、合并门",
-      "source": [
-        "scripts/review-route.mjs",
         "scripts/pr-gate.mjs",
-        "docs/state/review-map.json"
+        "scripts/pr-gate.test.mjs",
+        "scripts/guards/base-code-only.mjs",
+        ".github/workflows/review-gate.yml"
       ],
       "task": "kit-gate",
-      "waitsFor": "源项目的 loop-journeys-2、loop-remerge 合入；去掉项目专有的发版检查"
+      "waitsFor": "把门里项目专有的发版检查和遗留表读数分出去"
     },
     {
-      "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR",
+      "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR、合入时裁定检查没绿的 PR",
       "source": [
         "scripts/loop-health.mjs"
       ],
       "task": "kit-patrol",
-      "waitsFor": "源项目的 loop-goals 合入；与项目专有的检查分开"
+      "waitsFor": "与项目专有的检查（主机版本、遗留表、发版）分开"
     },
     {
       "what": "PR 模板、手册骨架",
@@ -139,7 +175,7 @@
         "docs/runbooks/dev-loop.md"
       ],
       "task": "kit-templates",
-      "waitsFor": "源项目的 loop-lanes 合入后手册不再提旧规则"
+      "waitsFor": "从源项目手册里分出不带项目细节的骨架"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "about": "这个仓库自己的评审路由，也是一份能过检查的最小样例：路径分成几类风险，每类要哪些席位看。一个文件取第一条匹配的规则，一次改动取最高的风险级和所有席位。",
+  "seats": { "review": "评审" },
+  "stewardOnly": [],
+  "rules": [
+    { "name": "脚本、抽取工具与工作流", "risk": "R3", "seats": ["review"], "paths": ["scripts/**", "tools/**", ".github/workflows/**", "extract.json", "package.json"] },
+    { "name": "账本与来源记录", "risk": "R2", "seats": ["review"], "paths": ["docs/state/**", "PROVENANCE.json"] },
+    { "name": "文档", "risk": "R0", "seats": [], "paths": ["docs/**", "*.md"] }
+  ],
+  "default": { "name": "其他", "risk": "R1", "seats": ["review"] }
+}

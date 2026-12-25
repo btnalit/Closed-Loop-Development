@@ -25,3 +25,20 @@ export function git(args) {
 
 /** The text of a file of the checkout. Throws when there is none. */
 export const readRepoFile = (rel) => readFileSync(path.join(REPO_ROOT, rel), 'utf8');
+
+/**
+ * A path glob as a regular expression over a whole repository path: `**` crosses directories,
+ * `*` stays inside one. In the source project this lives in scripts/guards/staging-paths.mjs.
+ */
+export function globToRegExp(glob) {
+  let re = '';
+  for (let i = 0; i < glob.length; i++) {
+    const c = glob[i];
+    if (c === '*' && glob[i + 1] === '*') {
+      re += '.*';
+      i++;
+    } else if (c === '*') re += '[^/]*';
+    else re += c.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp(`^${re}$`);
+}
