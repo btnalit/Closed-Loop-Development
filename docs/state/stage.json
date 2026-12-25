@@ -14,8 +14,7 @@
       "owner": "K",
       "tasks": [
         "kit-gate",
-        "kit-patrol",
-        "kit-templates"
+        "kit-patrol"
       ],
       "verify": "PROVENANCE.json 的 pending 为空，node tools/extract.mjs --check 通过",
       "state": "open"
@@ -32,12 +31,11 @@
   "inputs": [
     {
       "id": "provenance-pending",
-      "what": "PROVENANCE.json 里 pending 的各项：合并门与裁定检查、巡检、模板",
+      "what": "PROVENANCE.json 里 pending 的各项：合并门与裁定检查、巡检",
       "source": "PROVENANCE.json",
       "tasks": [
         "kit-gate",
-        "kit-patrol",
-        "kit-templates"
+        "kit-patrol"
       ]
     }
   ],
@@ -47,18 +45,14 @@
       "queue": [
         {
           "id": "kit-gate",
-          "what": "合并门与裁定进 CI（pr-gate、base-code-only 守卫、review-gate 工作流）：去掉项目专有的发版检查"
+          "what": "合并门与裁定进 CI（pr-gate、base-code-only 守卫、review-gate 工作流）。开工条件：第二个项目真的开始、看它实际要用哪几项，再在源项目把这个文件拆成通用和项目专有两半（协调线程 2026-12-25 定）"
         },
         {
           "id": "kit-patrol",
-          "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR、合入时裁定检查没绿的 PR",
+          "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR、合入时裁定检查没绿的 PR。开工条件：第二个项目真的开始、看它实际要用哪几项，再在源项目把这个文件拆成通用和项目专有两半（协调线程 2026-12-25 定）",
           "needs": [
             "kit-gate"
           ]
-        },
-        {
-          "id": "kit-templates",
-          "what": "PR 模板与手册骨架"
         }
       ]
     }

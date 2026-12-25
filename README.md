@@ -27,9 +27,8 @@ agent 写得很快，所以流程失败的方式不是做错，而是漏掉：�
 | 认领 `scripts/claims.mjs` | 有，带测试。从源项目抽取 |
 | 评审路由 `scripts/review-route.mjs` 与 `docs/state/review-map.json` 的样例 | 有，带测试。从源项目抽取 |
 | 抽取工具 `tools/extract.mjs`、每周漂移检查 | 有，带测试。2026-12-25 第一次照漂移报告重新抽取，报告里有一处改写对不上，照它改了清单 |
-| 合并门、席位裁定进 CI | 待抽取：门里还带着源项目专有的发版检查，要先分开 |
-| 巡检的通用部分、三个目标数 | 待抽取：同上，和主机、遗留表的检查混在一个文件里 |
-| PR 模板、手册骨架、会话约束片段 | 待抽取 |
+| PR 模板 `.github/PULL_REQUEST_TEMPLATE.md` | 有。照源项目的模板写的通用版 |
+| 合并门、席位裁定进 CI、巡检的通用部分、三个目标数 | 没有抽。它们在源项目里和项目专有的检查写在同一个文件，等第二个项目真的开始再拆开；这之前怎么用见 [`docs/adopt.md`](docs/adopt.md) 第 3 节 |
 
 这个仓库用它自己带的守卫管自己：[`docs/state/stage.json`](docs/state/stage.json) 是它的阶段账本（还剩哪几批没抽），[`docs/state/journeys.json`](docs/state/journeys.json) 是它的旅程表，[`docs/state/review-map.json`](docs/state/review-map.json) 是它的评审路由。三份也是能过守卫的最小样例。
 

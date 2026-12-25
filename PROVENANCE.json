@@ -76,6 +76,13 @@
       "origin": "written-here"
     },
     {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "origin": "written-here",
+      "basedOn": [
+        ".github/PULL_REQUEST_TEMPLATE.md"
+      ]
+    },
+    {
       "path": "scripts/guards/stage-ledger.mjs",
       "origin": "extracted",
       "from": "scripts/guards/stage-ledger.mjs",
@@ -158,7 +165,7 @@
         ".github/workflows/review-gate.yml"
       ],
       "task": "kit-gate",
-      "waitsFor": "把门里项目专有的发版检查和遗留表读数分出去"
+      "waitsFor": "第二个项目开始后，在源项目把通用和项目专有的两半拆开（协调线程 2026-12-25 定）"
     },
     {
       "what": "巡检的通用部分：阶段与旅程的检查、三个目标数、连续天数、沉寂的 PR、合入时裁定检查没绿的 PR",
@@ -166,16 +173,13 @@
         "scripts/loop-health.mjs"
       ],
       "task": "kit-patrol",
-      "waitsFor": "与项目专有的检查（主机版本、遗留表、发版）分开"
-    },
+      "waitsFor": "第二个项目开始后，在源项目把通用和项目专有的两半拆开（协调线程 2026-12-25 定）"
+    }
+  ],
+  "notDone": [
     {
-      "what": "PR 模板、手册骨架",
-      "source": [
-        ".github/PULL_REQUEST_TEMPLATE.md",
-        "docs/runbooks/dev-loop.md"
-      ],
-      "task": "kit-templates",
-      "waitsFor": "从源项目手册里分出不带项目细节的骨架"
+      "what": "手册骨架",
+      "why": "docs/model.md 和 docs/adopt.md 已经是不带项目细节的那一份；源项目的手册 docs/runbooks/dev-loop.md 是公开的，可以直接读"
     }
   ]
 }
